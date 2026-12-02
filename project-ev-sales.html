@@ -1,430 +1,70 @@
 <!DOCTYPE html>
-<html lang="en-US" class="no-js">
+<html lang="en-US">
 <head>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="utf-8">
-  <link rel="preload" href="https://cdn.wisc.cloud/fonts/uw-rh/0.0.1/redhat-display-latin.v14.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="https://cdn.wisc.cloud/fonts/uw-rh/0.0.1/redhat-text-latin.v13.woff2" as="font" type="font/woff2" crossorigin>
-  <script>(function(H){H.className=H.className.replace(/\bno-js\b/,'')})(document.documentElement)</script>
-  <title>EV Sales Visualization | Zhanyang Liu</title>
-  <link rel="stylesheet" crossorigin type="text/css" href="style/uw-style.css" />
-  <link rel="stylesheet" href="style/uw-style.css">
-  <style>
-    /* Custom styles for personal branding */
-    .personal-header {
-      background-color: white;
-      border-bottom: 2px solid #c5050c;
-      padding: 1.5rem 0;
-    }
-    
-    .personal-header-container {
-      max-width: 62.5em;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 1rem;
-    }
-    
-    .personal-branding {
-      display: flex;
-      align-items: center;
-    }
-    
-    .personal-name {
-      font-family: var(--uwSiteTitleFont);
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: #333;
-      margin: 0;
-    }
-    
-    .personal-affiliation {
-      font-family: var(--uwTextFont);
-      font-size: 0.9rem;
-      color: #666;
-      margin: 0;
-      font-weight: 400;
-    }
-    
-    .personal-nav {
-      background-color: #f8f9fa;
-      border-bottom: 1px solid #e9ecef;
-    }
-    
-    .personal-nav .uw-nav-menu {
-      background-color: transparent;
-    }
-    
-    .personal-nav .uw-nav-menu a {
-      color: #495057;
-      font-weight: 500;
-      padding: 0.75rem 1rem;
-      border-bottom: 2px solid transparent;
-      transition: all 0.2s ease;
-    }
-    
-    .personal-nav .uw-nav-menu a:hover {
-      color: #c5050c;
-      border-bottom-color: #c5050c;
-      background-color: transparent;
-    }
-    
-    .personal-nav .uw-nav-menu a.current-page {
-      color: #c5050c;
-      font-weight: 600;
-      border-bottom-color: #c5050c;
-    }
-    
-    .project-container {
-      max-width: 50rem;
-      margin: 0 auto;
-      padding: 0 1rem;
-    }
-    
-    .breadcrumbs {
-      margin: 1.5rem 0;
-      font-size: 0.875rem;
-      color: #6c757d;
-      font-family: var(--uwTextFont);
-    }
-    
-    .breadcrumbs a {
-      color: #0479a8;
-      text-decoration: none;
-    }
-    
-    .breadcrumbs a:hover {
-      text-decoration: underline;
-    }
-    
-    .breadcrumbs span {
-      margin: 0 0.5rem;
-      color: #adb5bd;
-    }
-    
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background-color: #c5050c;
-      color: white;
-      border: 2px solid #c5050c;
-      padding: 0.75rem 1.25rem;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: 620;
-      font-size: 1rem;
-      font-family: var(--uwButtonFont);
-      transition: all 0.25s ease-out;
-      box-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.24), 0 1.5px 6px rgba(0, 0, 0, 0.12);
-      margin-bottom: 2rem;
-    }
-    
-    .back-link:hover {
-      background-color: white;
-      color: #c5050c;
-      text-decoration: none;
-    }
-    
-    .project-title {
-      font-family: var(--uwDisplayFont);
-      font-weight: 650;
-      font-size: 2.25rem;
-      color: #333;
-      margin-bottom: 1rem;
-      line-height: 1.3;
-    }
-    
-    .project-tags {
-      display: flex;
-      gap: 0.5rem;
-      margin: 1rem 0 2rem 0;
-      flex-wrap: wrap;
-    }
-    
-    .project-tag {
-      background-color: #e7f3ff;
-      color: #0479a8;
-      padding: 0.3rem 0.6rem;
-      border-radius: 4px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      font-family: var(--uwTextFont);
-    }
-    
-    .project-overview {
-      color: #555;
-      font-size: 1.25rem;
-      line-height: 1.6;
-      margin-bottom: 2rem;
-      font-family: var(--uwTextFont);
-      font-style: italic;
-    }
-    
-    .content-section {
-      background-color: #f8f9fa;
-      border: 1px solid #e9ecef;
-      border-radius: 8px;
-      padding: 2rem;
-      margin-bottom: 2rem;
-      border-left: 4px solid #c5050c;
-    }
-    
-    .section-title {
-      font-family: var(--uwDisplayFont);
-      font-weight: 650;
-      font-size: 1.375rem;
-      color: #333;
-      margin-bottom: 1rem;
-      position: relative;
-    }
-    
-    .section-title:before {
-      position: absolute;
-      left: 0;
-      height: 3px;
-      content: "";
-      width: 2rem;
-      top: -8px;
-      background-color: #c5050c;
-    }
-    
-    .section-content {
-      color: #555;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-      font-size: 1.125rem;
-      font-family: var(--uwTextFont);
-    }
-    
-    .feature-item {
-      margin-bottom: 1.5rem;
-    }
-    
-    .feature-title {
-      font-weight: 625;
-      color: #333;
-      font-family: var(--uwDisplayFont);
-      margin-bottom: 0.5rem;
-    }
-    
-    .project-links {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-top: 2rem;
-      justify-content: center;
-    }
-    
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.25rem;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: 620;
-      font-size: 1rem;
-      font-family: var(--uwButtonFont);
-      transition: all 0.25s ease-out;
-      box-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.24), 0 1.5px 6px rgba(0, 0, 0, 0.12);
-    }
-    
-    .live-link {
-      background-color: #0479a8;
-      color: white;
-      border: 2px solid #0479a8;
-    }
-    
-    .live-link:hover {
-      background-color: white;
-      color: #0479a8;
-      text-decoration: none;
-    }
-    
-    .github-link {
-      background-color: white;
-      color: #6c757d;
-      border: 2px solid #cfcfcf;
-    }
-    
-    .github-link:hover {
-      background-color: #f7f7f7;
-      color: #333333;
-      border-color: #adb5bd;
-      text-decoration: none;
-    }
-    
-    .personal-footer {
-      background-color: #f8f9fa;
-      border-top: 1px solid #e9ecef;
-      padding: 2rem 0;
-      margin-top: 4rem;
-      text-align: center;
-    }
-    
-    .personal-footer p {
-      color: #666;
-      font-size: 0.9rem;
-      margin: 0;
-    }
-    
-    /* Mobile responsiveness */
-    @media (max-width: 768px) {
-      .personal-header-container {
-        flex-direction: column;
-        gap: 1rem;
-        text-align: center;
-      }
-      
-      .personal-branding {
-        text-align: center;
-      }
-      
-      .personal-name {
-        font-size: 1.5rem;
-      }
-      
-      .project-title {
-        font-size: 1.75rem;
-      }
-      
-      .content-section {
-        padding: 1.5rem;
-      }
-      
-      .project-container {
-        padding: 0 0.5rem;
-      }
-      
-      .project-links {
-        flex-direction: column;
-      }
-      
-      .project-link {
-        justify-content: center;
-      }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EV Sales Visualization · Zhanyang Liu</title>
+  <meta name="description" content="Electric vehicle sales visualization — a Streamlit capstone project by Zhanyang Liu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/site.css">
+  <script src="nav.js" defer></script>
 </head>
 <body>
-  <a class="uw-show-on-focus" href="#main" id="uw-skip-link">Skip to main content</a>
-  
-  <!-- Personal Header -->
-  <header class="personal-header">
-    <div class="personal-header-container">
-      <div class="personal-branding">
-        <img src="profile image.png" alt="Zhanyang Liu profile picture" style="width: 50px; height: 50px; border-radius: 50%; margin-right: 15px;">
-        <div>
-          <h1 class="personal-name">Zhanyang Liu</h1>
-          <p class="personal-affiliation">Political Science • University of Wisconsin–Madison</p>
-        </div>
-      </div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Zhanyang Liu <span class="brand-cn" lang="zh">(刘瞻洋)</span></a>
+      <nav class="topnav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="updates.html">Updates</a>
+        <a href="code.html" aria-current="page">Code</a>
+        <a href="cv.html">CV</a>
+      </nav>
     </div>
   </header>
 
-  <!-- Personal Navigation -->
-  <div class="personal-nav">
-    <div class="uw-row">
-      <nav class="uw-nav-menu" aria-label="Main Menu">
-        <ul style="display: flex; justify-content: center; margin: 0; padding: 0; list-style: none;">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="cv.html">CV</a></li>
-          <li><a href="research.html">Research</a></li>
-          <li><a href="projects.html" class="current-page" aria-current="page">Projects</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Main Content -->
   <main id="main">
-    <div class="project-container">
-      <!-- Breadcrumbs -->
-      <nav class="breadcrumbs">
-        <a href="index.html">Home</a>
-        <span>/</span>
-        <a href="projects.html">Projects</a>
-        <span>/</span>
-        EV Sales Visualization
-      </nav>
+    <section class="project">
+      <p class="back-link"><a href="code.html">← Back to Code</a></p>
+      <h2 class="section-title">MSI Capstone Project: Electric Vehicle Sales Visualization</h2>
+      <p class="meta-line project-tags">Streamlit · Data Visualization · Geographic Analysis · Python · Pandas</p>
+      <p class="page-note">This capstone project for the Master of Science in Information program at the University of Michigan creates an interactive dashboard to visualize electric vehicle (EV) sales trends across the United States using Streamlit.</p>
 
-      <a href="projects.html" class="back-link">← Back to Projects</a>
-      
-      <h1 class="project-title">MSI Capstone Project: Electric Vehicle Sales Visualization</h1>
-      
-      <div class="project-tags">
-        <span class="project-tag">Streamlit</span>
-        <span class="project-tag">Data Visualization</span>
-        <span class="project-tag">Geographic Analysis</span>
-        <span class="project-tag">Python</span>
-        <span class="project-tag">Pandas</span>
+      <div class="work">
+        <h3>Project Overview</h3>
+        <p>The dashboard provides a comprehensive view of EV adoption patterns by combining geographic and temporal analysis. Users can explore how EV sales have evolved across different states and time periods, with interactive visualizations that make complex data accessible to both technical and non-technical audiences.</p>
+        <p>This project was developed as part of Team Sourpatch for the SI 699 capstone course, demonstrating skills in data processing, interactive visualization, and web application development.</p>
       </div>
 
-      <p class="project-overview">
-        This capstone project for the Master of Science in Information program at the University of Michigan creates an interactive dashboard to visualize electric vehicle (EV) sales trends across the United States using Streamlit.
+      <div class="work">
+        <h3>Key Features</h3>
+        <p><strong>Geographic Visualization:</strong> Interactive maps showing EV sales distribution across US states with color-coded intensity levels.</p>
+        <p><strong>Temporal Analysis:</strong> Time series charts displaying sales trends over multiple years, allowing users to identify growth patterns and seasonal variations.</p>
+        <p><strong>Comparative Analysis:</strong> State-by-state comparisons with filtering and sorting capabilities to identify top-performing regions.</p>
+        <p><strong>Interactive Interface:</strong> User-friendly Streamlit interface with responsive design and intuitive navigation.</p>
+      </div>
+
+      <div class="work">
+        <h3>Technical Implementation</h3>
+        <p>The project leverages Python's data science ecosystem, including Pandas for data manipulation, Plotly for interactive visualizations, and Streamlit for the web interface. The dashboard processes large datasets efficiently while maintaining responsive performance.</p>
+        <p>Data sources include state-level EV registration data, which is cleaned, processed, and transformed into meaningful visualizations that reveal insights about EV adoption trends across different geographic regions and time periods.</p>
+      </div>
+
+      <p class="cv-actions project-actions">
+        <a class="btn" href="https://si699ev-sales-visualization-teamsourpatch.streamlit.app/" target="_blank" rel="noopener">View Live Dashboard</a>
+        <a href="https://github.com/zhanyang-727/SI699_ev-sales-visualization" target="_blank" rel="noopener">View Source Code</a>
       </p>
-
-      <div class="content-section">
-        <h2 class="section-title">Project Overview</h2>
-        <p class="section-content">
-          The dashboard provides a comprehensive view of EV adoption patterns by combining geographic and temporal analysis. Users can explore how EV sales have evolved across different states and time periods, with interactive visualizations that make complex data accessible to both technical and non-technical audiences.
-        </p>
-        <p class="section-content">
-          This project was developed as part of Team Sourpatch for the SI 699 capstone course, demonstrating skills in data processing, interactive visualization, and web application development.
-        </p>
-      </div>
-
-      <div class="content-section">
-        <h2 class="section-title">Key Features</h2>
-        <div class="feature-item">
-          <div class="feature-title">Geographic Visualization:</div>
-          <p class="section-content">Interactive maps showing EV sales distribution across US states with color-coded intensity levels.</p>
-        </div>
-        <div class="feature-item">
-          <div class="feature-title">Temporal Analysis:</div>
-          <p class="section-content">Time series charts displaying sales trends over multiple years, allowing users to identify growth patterns and seasonal variations.</p>
-        </div>
-        <div class="feature-item">
-          <div class="feature-title">Comparative Analysis:</div>
-          <p class="section-content">State-by-state comparisons with filtering and sorting capabilities to identify top-performing regions.</p>
-        </div>
-        <div class="feature-item">
-          <div class="feature-title">Interactive Interface:</div>
-          <p class="section-content">User-friendly Streamlit interface with responsive design and intuitive navigation.</p>
-        </div>
-      </div>
-
-      <div class="content-section">
-        <h2 class="section-title">Technical Implementation</h2>
-        <p class="section-content">
-          The project leverages Python's data science ecosystem, including Pandas for data manipulation, Plotly for interactive visualizations, and Streamlit for the web interface. The dashboard processes large datasets efficiently while maintaining responsive performance.
-        </p>
-        <p class="section-content">
-          Data sources include state-level EV registration data, which is cleaned, processed, and transformed into meaningful visualizations that reveal insights about EV adoption trends across different geographic regions and time periods.
-        </p>
-      </div>
-
-      <div class="project-links">
-        <a href="https://si699ev-sales-visualization-teamsourpatch.streamlit.app/" target="_blank" class="project-link live-link">
-          View Live Dashboard
-        </a>
-        <a href="https://github.com/zhanyang-727/SI699_ev-sales-visualization" target="_blank" class="project-link github-link">
-          View Source Code
-        </a>
-      </div>
-    </div>
+    </section>
   </main>
 
-  <footer class="personal-footer">
-    <div class="uw-row">
-      <p>&copy; 2025 Zhanyang Liu • Political Science, University of Wisconsin–Madison</p>
-    </div>
+  <footer class="site-footer">
+    <p>© 2025 Zhanyang Liu · Political Science, University of Wisconsin–Madison ·
+      <a href="mailto:zhanyang.liu@wisc.edu">zhanyang.liu@wisc.edu</a></p>
   </footer>
-
-  <script src="js/_uw-style.min.js?version=3.2.6"></script>
 </body>
 </html>

@@ -644,3 +644,14 @@ h2.section-title::after { display: none; }
   font-weight: 700;
   text-shadow: none;
 }
+
+/* ============================================================
+   Project detail pages (opened from Code)
+   ============================================================ */
+.project .back-link { margin: 0 0 1.2rem; font-size: .92rem; }
+.project .back-link a { color: var(--muted); }
+.project .back-link a:hover { color: var(--red); }
+.project .project-tags { margin: -.5rem 0 .9rem; }
+.project .project-tags + .page-note { margin-top: 0; }
+.project .work strong { color: var(--ink); font-weight: 600; }
+.project .project-actions { margin-top: 1.6rem; }
